@@ -1,3 +1,4 @@
+import {NEU} from "./neu.js";
 
 const V=s=>s.split(",").map(x=>{const a=x.split(":");return [a[0],+a[1],a[2]||""]});
 const Z=["Rotkraut","Gurke","Tomate","Zwiebeln","Eisbergsalat"];
@@ -162,6 +163,7 @@ P:[
 ["kdin",13,"Mini-Dino-Schnitzel, 3 Stück","mit Pommes frites",700],["kfis",13,"Fischstäbchen, 4 Stück","mit Pommes frites",700],["kdon",13,"Mini-Donuts, 3 Stück","",500],["kspa",13,"Kinder-Spaghetti","mit Tomatensoße, mit Käse überbacken",700],["kpiz",13,"Kinder-Pizza, Ø 18 cm","",700],
 ["gcol",14,"Coca-Cola","0,33 l, zuzüglich 0,25 € Pfand",275],["gfan",14,"Fanta Orange","0,33 l, zuzüglich 0,25 € Pfand",275],["gexo",14,"Fanta Exotic","0,33 l, zuzüglich 0,25 € Pfand",275],["gspr",14,"Sprite","0,33 l, zuzüglich 0,25 € Pfand",275],["gulu",14,"Uludağ Gazoz","0,33 l, zuzüglich 0,25 € Pfand",275]
 ].map(a=>({id:a[0],c:a[1],n:a[2],d:a[3],p:a[4],o:a[0]==="nchi"?[["Dazu",["Gyros","Hähnchen-Gyros"]]]:a[0]==="kpiz"?[["Belag",["Margherita","Schinken","Salami"]]]:undefined,x:[0,1,2,3,4,7,11].includes(a[1])?DP:undefined}))};
+Object.assign(SITES,NEU);
 export const VID=["17165233","34722001","6247894","6221657","37329596","36122692","34803862","6645806","40420097"];
 const X=[3727198,26838690,37934621,2532006,5639411,9807689,31637792,20545313,15359108,3301907,28167314,29626980,1566837,3343627,9419406,20793369,8155385,31235407,14457194,37329600,37329599,36872835,28291554,5949003,34683317,6646351,6646034,29306504];
 export const IMG=new Set(X.concat(Object.values(SITES).flatMap(s=>s.P.map(p=>p.im).concat(Object.values(s.cp||{}),(s.W||[]).map(w=>w[4])))).filter(Boolean).map(String));
