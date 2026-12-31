@@ -90,7 +90,7 @@ function client(C){
  new IntersectionObserver(e=>$("#bar").classList.toggle("weg",e[0].isIntersecting),{rootMargin:"-20% 0px -20% 0px"}).observe($("#bestellen"));
  /* Bewegung */
  const hd=$(".hd"),h=$("#start"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let q=0;const sc=()=>{q=0;hd.classList.toggle("s",scrollY>40);if(!rm){const d=Math.max(1,h.offsetHeight-innerHeight);h.style.setProperty("--p",Math.min(1,Math.max(0,scrollY/d)).toFixed(4))}};addEventListener("scroll",()=>{q||(q=requestAnimationFrame(sc))},{passive:true});sc();
- const sv=navigator.connection&&navigator.connection.saveData,io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.v;v.play().then(()=>v.classList.add("on")).catch(()=>{})}else v.pause()}),{rootMargin:"120px"});if(!rm&&!sv)$$("video[data-v]").forEach(v=>io.observe(v))
+ const sv=navigator.connection&&navigator.connection.saveData,io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src)v.src=innerWidth<700&&v.dataset.m||v.dataset.v;v.play().then(()=>v.classList.add("on")).catch(()=>{})}else v.pause()}),{rootMargin:"120px"});if(!rm&&!sv)$$("video[data-v]").forEach(v=>io.observe(v))
 }
 export {SITES,IMG,VID,esc,eur,plan,unit,label,valid,client};
-
+
