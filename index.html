@@ -24,7 +24,7 @@ h1{text-align:center;font-size:25px;margin-bottom:16px}
 #tiles span{position:absolute;inset:auto 0 0;padding:34px 14px 10px;text-align:start;color:#fff;font:700 21px/1.1 Vollkorn,serif;background:linear-gradient(#0000,#0c1f1be6)}#tiles .w span{font-size:28px}
 @media(min-width:760px){#tiles{grid-template-columns:repeat(4,1fr)}#tiles .w{aspect-ratio:auto}}
 </style>
-<header class="top"><div class="lang" role="group" aria-label="Gjuha"><button data-l="sq">SQ</button><button data-l="mk">МК</button><button data-l="en">EN</button></div><img class="logo" src="logo.png" alt="Restaurant Driada"><h1 id="hi"></h1><div id="tiles"></div></header>
+<header class="top"><div class="lang" role="group" aria-label="Gjuha"><button data-l="sq">SQ</button><button data-l="mk">МК</button><button data-l="en">EN</button></div><img class="logo" src="logo2.webp" alt="Restaurant Driada"><h1 id="hi"></h1><div id="tiles"></div></header>
 <style>
 #bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff}
 .scroll{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:7px 12px;max-width:1100px;margin:auto}.scroll::-webkit-scrollbar{display:none}
@@ -34,7 +34,7 @@ h1{text-align:center;font-size:25px;margin-bottom:16px}
 #menu{max-width:1100px;margin:auto;padding:0 16px 20px}#menu h2{font-size:34px;padding:28px 0 14px}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:760px){.list{grid-template-columns:repeat(4,1fr)}}
 .row{position:relative;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 2px 10px #14302a17}
-.row img,.no{aspect-ratio:4/3;object-fit:cover}.no{background:var(--g)}
+.row img,.no{aspect-ratio:3/2;object-fit:cover}.no{background:var(--g)}
 .row.f{grid-column:span 2}.row.f h3{font-size:25px}
 .in{flex:1;display:flex;flex-direction:column;padding:11px 12px 12px}.row h3{font-size:18px;line-height:1.15}.row h3 button{font:inherit;text-align:start}
 .row p{margin:4px 0 0;font-size:13.5px;line-height:1.35;color:#4d615b}.v{color:#3e6b2f;font-size:13px;font-weight:700}
@@ -42,13 +42,13 @@ h1{text-align:center;font-size:25px;margin-bottom:16px}
 footer{background:var(--g);color:#dfe6dd;padding:30px 20px 40px;text-align:center;font-size:14px;margin-top:30px}
 dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:none;max-height:94svh;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;overflow:auto}
 dialog::backdrop{background:#0d1f1bb3}dialog[open]{animation:sh .32s ease-out}@keyframes sh{from{transform:translateY(60%);opacity:0}}
-dialog img.big{aspect-ratio:4/3;object-fit:cover}.sheet{padding:20px 20px 24px}#dish h2{font-size:31px}#dish p{margin:8px 0;color:#4d615b}
+dialog img.big{height:auto;min-height:200px;background-size:cover;cursor:zoom-in}#zoom{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-height:none;background:#0b1513;border-radius:0;overflow:hidden;touch-action:none}#zoom[open]{display:grid;place-items:center;animation:none}#zoom img{max-height:100dvh;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:grab}.sheet{padding:20px 20px 24px}#dish h2{font-size:31px}#dish p{margin:8px 0;color:#4d615b}
 .al{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.al span{border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
 .x{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#fff;font-size:26px;line-height:1;z-index:3;box-shadow:0 2px 10px #0003}
 </style>
 <nav id="bar"><div class="scroll" id="cats"></div></nav>
 <div class="tools"><input id="q" type="search" autocomplete="off"></div>
-<main id="menu"></main><footer id="ft"></footer><dialog id="dish"></dialog>
+<main id="menu"></main><footer id="ft"></footer><dialog id="dish"></dialog><dialog id="zoom"></dialog>
 <script>{
 const $=s=>document.querySelector(s);
 const U={sq:{q:'Kërko në meny',hi:'Çfarë dëshironi sot?',free:'Nga shtëpia',none:'Nuk u gjet asgjë.',close:'Mbyll',al:'Alergjenët',ft:'Propozim dizajni për Restaurant Driada. Gjellët, fotot dhe çmimet janë nga menyja aktuale.'},
@@ -127,7 +127,7 @@ const C=[
 const D={};C.forEach(c=>c[3].forEach(d=>D[d[1]]=d));
 let L='sq';try{L=localStorage.drL||'sq'}catch(e){}
 if(!U[L])L='sq';
-const t=k=>U[L][k],li=()=>LI.indexOf(L),nf=n=>n.toLocaleString('de-DE')+' DEN',pr=d=>d[2]?nf(d[2]):t('free'),tx=d=>d[5][li()],src=i=>`f/${i}.webp`;
+const t=k=>U[L][k],li=()=>LI.indexOf(L),nf=n=>n.toLocaleString('de-DE')+' DEN',pr=d=>d[2]?nf(d[2]):t('free'),tx=d=>d[5][li()],src=i=>`t/${i}.webp`,big=i=>`h/${i}.webp`;
 const save=()=>{try{localStorage.drL=L}catch(e){}};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const diet=d=>d[4]?`<span class="v">${d[4]==='vv'?(L==='mk'?'Веганско':'Vegan'):(L==='mk'?'Вегетаријанско':L==='en'?'Vegetarian':'Vegjetarian')}</span>`:'';
@@ -140,12 +140,23 @@ function ui(){document.documentElement.lang=L;document.querySelectorAll('.lang b
  $('#cats').innerHTML=C.map((c,k)=>`<button data-c="${k}">${c[0][li()]}</button>`).join('');list()}
 let act=-1,yf=0;function onY(){let a=0;document.querySelectorAll('#menu section').forEach(s=>{if(s.getBoundingClientRect().top<160)a=+s.id.slice(1)});if(a!==act){act=a;const s=$('#cats');[...s.children].forEach((b,k)=>{b.setAttribute('aria-current',k===a);if(k===a)s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.offsetWidth/2})})}}
 addEventListener('scroll',()=>{cancelAnimationFrame(yf);yf=requestAnimationFrame(onY)},{passive:true});
-function open(d){const g=$('#dish');g.innerHTML=`<button class="x" data-x aria-label="${t('close')}">×</button>${d[0]?`<img class="big" src="${src(d[0])}" alt="${d[1]}">`:''}<div class="sheet"><h2>${d[1]}</h2>${tx(d)?`<p>${tx(d)}</p>`:''}<strong style="display:block;font-size:22px;font-weight:800;margin:8px 0 2px">${pr(d)}</strong>${diet(d)}${d[3]?`<div class="al" aria-label="${t('al')}">${[...d[3]].map(a=>`<span>${AL[a][li()]}</span>`).join('')}</div>`:''}</div>`;g.showModal()}
+function open(d){const g=$('#dish');g.innerHTML=`<button class="x" data-x aria-label="${t('close')}">×</button>${d[0]?`<img class="big" data-z="${d[0]}" style="background-image:url(${src(d[0])})" src="${big(d[0])}" alt="${d[1]}">`:''}<div class="sheet"><h2>${d[1]}</h2>${tx(d)?`<p>${tx(d)}</p>`:''}<strong style="display:block;font-size:22px;font-weight:800;margin:8px 0 2px">${pr(d)}</strong>${diet(d)}${d[3]?`<div class="al" aria-label="${t('al')}">${[...d[3]].map(a=>`<span>${AL[a][li()]}</span>`).join('')}</div>`:''}</div>`;g.showModal()}
+function zoom(i,alt){const g=$('#zoom');g.innerHTML=`<button class="x" data-x aria-label="${t('close')}">×</button><img src="${big(i)}" alt="${alt}" draggable="false">`;g.showModal();
+ const m=g.querySelector('img'),P=new Map();let s=1,x=0,y=0,d0=0,tap=0,mv=0;
+ const mid=()=>{const p=[...P.values()];return[p.reduce((a,q)=>a+q[0],0)/p.length-innerWidth/2,p.reduce((a,q)=>a+q[1],0)/p.length-innerHeight/2]},gap=()=>{const p=[...P.values()];return p.length>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0};
+ const set=()=>{const a=Math.max(0,(m.offsetWidth*s-innerWidth)/2),b=Math.max(0,(m.offsetHeight*s-innerHeight)/2);x=Math.max(-a,Math.min(a,x));y=Math.max(-b,Math.min(b,y));m.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+ const to=(n,c)=>{n=Math.max(1,Math.min(3,n));x=c[0]-(c[0]-x)*n/s;y=c[1]-(c[1]-y)*n/s;s=n;set()};
+ let c=[0,0];const re=()=>{if(P.size){c=mid();d0=gap()}};
+ g.onpointerdown=e=>{if(e.target.closest('button'))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)mv=0;try{g.setPointerCapture(e.pointerId)}catch(_){}re()};
+ g.onpointermove=e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const n=mid();x+=n[0]-c[0];y+=n[1]-c[1];mv+=Math.abs(n[0]-c[0])+Math.abs(n[1]-c[1]);c=n;const k=gap();if(k&&d0){mv=99;to(s*k/d0,n)}else set();d0=k};
+ g.onpointerup=g.onpointercancel=e=>{if(!P.has(e.pointerId))return;const at=mid();P.delete(e.pointerId);if(!P.size&&e.type==='pointerup'&&mv<10){if(e.timeStamp-tap<320){to(s>1?1:2.5,at);tap=0}else tap=e.timeStamp}re()};
+ g.onwheel=e=>{e.preventDefault();to(s*(e.deltaY<0?1.2:1/1.2),[e.clientX-innerWidth/2,e.clientY-innerHeight/2])}}
 document.addEventListener('click',e=>{const T=s=>e.target.closest(s);let b;
- if(b=T('[data-x]'))b.closest('dialog').close();
+ if(b=T('[data-z]'))zoom(b.dataset.z,b.alt);
+ else if(b=T('[data-x]'))b.closest('dialog').close();
  else if(b=T('[data-l]')){L=b.dataset.l;ui()}
  else if(b=T('[data-c]')){if(!$('#c'+b.dataset.c)){$('#q').value='';list()}$('#c'+b.dataset.c).scrollIntoView()}
  else if(b=T('.row'))open(D[b.dataset.d]);
- else if(e.target.tagName==='DIALOG')e.target.close()});
+ else if(e.target.id==='dish')e.target.close()});
 $('#q').addEventListener('input',list);ui();
 }</script></body></html>
