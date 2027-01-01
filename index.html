@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Driada</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Vollkorn:wght@600;700&display=swap">
+<style>
+:root{--g:#1d3a34;--ink:#14302a;--paper:#f5f2ec;--line:#d5d8ca;--cu:#b4552d}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:59px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;color-scheme:light;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Vollkorn,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #e9a15f;outline-offset:3px}
+img{display:block;width:100%}.p{border-radius:50%;aspect-ratio:1;object-fit:cover}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{max-width:1100px;margin:auto;padding:14px 16px 26px}
+.lang{display:flex;justify-content:flex-end;gap:2px}.lang button{min-width:46px;height:44px;border-radius:99px;font-weight:800;font-size:14px}.lang [aria-pressed=true]{background:var(--g);color:#fff}
+.logo{width:min(66vw,310px);margin:-6px auto 8px;mix-blend-mode:multiply}
+h1{text-align:center;font-size:25px;margin-bottom:16px}
+#tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tiles button{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1.62;background:var(--g)}
+#tiles .w{grid-column:span 2;aspect-ratio:2.5}#tiles img{height:100%;object-fit:cover}
+#tiles span{position:absolute;inset:auto 0 0;padding:34px 14px 10px;text-align:start;color:#fff;font:700 21px/1.1 Vollkorn,serif;background:linear-gradient(#0000,#0c1f1be6)}#tiles .w span{font-size:28px}
+@media(min-width:760px){#tiles{grid-template-columns:repeat(4,1fr)}#tiles .w{aspect-ratio:auto}}
+</style>
+<header class="top"><div class="lang" role="group" aria-label="Gjuha"><button data-l="sq">SQ</button><button data-l="mk">МК</button><button data-l="en">EN</button></div><img class="logo" src="logo.png" alt="Restaurant Driada"><h1 id="hi"></h1><div id="tiles"></div></header>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--g);color:#fff}
+.scroll{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:7px 12px;max-width:1100px;margin:auto}.scroll::-webkit-scrollbar{display:none}
+#cats button{flex:none;height:46px;padding:0 16px;border-radius:99px;font-weight:700;white-space:nowrap}#cats [aria-current=true]{background:#fff;color:var(--ink)}
+.tools{display:flex;gap:10px;max-width:1100px;margin:auto;padding:16px 16px 0}
+.tools input{flex:1;height:50px;border-radius:99px;border:1.5px solid var(--line);background:#fff;padding:0 20px;font-size:16px}
+#menu{max-width:1100px;margin:auto;padding:0 16px 20px}#menu h2{font-size:34px;padding:28px 0 14px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:760px){.list{grid-template-columns:repeat(4,1fr)}}
+.row{position:relative;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 2px 10px #14302a17}
+.row img,.no{aspect-ratio:4/3;object-fit:cover}.no{background:var(--g)}
+.row.f{grid-column:span 2}.row.f h3{font-size:25px}
+.in{flex:1;display:flex;flex-direction:column;padding:11px 12px 12px}.row h3{font-size:18px;line-height:1.15}.row h3 button{font:inherit;text-align:start}
+.row p{margin:4px 0 0;font-size:13.5px;line-height:1.35;color:#4d615b}.v{color:#3e6b2f;font-size:13px;font-weight:700}
+.b{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}.b strong{font-weight:800;font-size:16px;white-space:nowrap}
+footer{background:var(--g);color:#dfe6dd;padding:30px 20px 40px;text-align:center;font-size:14px;margin-top:30px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:none;max-height:94svh;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;overflow:auto}
+dialog::backdrop{background:#0d1f1bb3}dialog[open]{animation:sh .32s ease-out}@keyframes sh{from{transform:translateY(60%);opacity:0}}
+dialog img.big{aspect-ratio:4/3;object-fit:cover}.sheet{padding:20px 20px 24px}#dish h2{font-size:31px}#dish p{margin:8px 0;color:#4d615b}
+.al{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.al span{border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.x{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#fff;font-size:26px;line-height:1;z-index:3;box-shadow:0 2px 10px #0003}
+</style>
+<nav id="bar"><div class="scroll" id="cats"></div></nav>
+<div class="tools"><input id="q" type="search" autocomplete="off"></div>
+<main id="menu"></main><footer id="ft"></footer><dialog id="dish"></dialog>
+<script>{
+const $=s=>document.querySelector(s);
+const U={sq:{q:'Kërko në meny',hi:'Çfarë dëshironi sot?',free:'Nga shtëpia',none:'Nuk u gjet asgjë.',close:'Mbyll',al:'Alergjenët',ft:'Propozim dizajni për Restaurant Driada. Gjellët, fotot dhe çmimet janë nga menyja aktuale.'},
+mk:{q:'Барај во менито',hi:'Што сакате денес?',free:'Од куќата',none:'Нема резултати.',close:'Затвори',al:'Алергени',ft:'Предлог-дизајн за Ресторан Дриада. Јадењата, сликите и цените се од сегашното мени.'},
+en:{q:'Search the menu',hi:'What would you like today?',free:'On the house',none:'Nothing found.',close:'Close',al:'Allergens',ft:'Design proposal for Restaurant Driada. Dishes, photos and prices come from the current menu.'}};
+const AL={G:['Gluten','Глутен','Gluten'],B:['Bulmet','Млечни','Dairy'],V:['Vezë','Јајца','Egg'],K:['Kërpudha','Печурки','Mushroom'],M:['Misër','Пченка','Corn'],P:['Peshk','Риба','Fish'],N:['Fruta me lëvozhgë','Јаткасти','Nuts'],S:['Sulfit','Сулфити','Sulphites']};
+const LI=['sq','mk','en'];
+// id, name, price, allergens, diet(v/vv), [sq,mk,en]
+const C=[
+[['Parahaje','Предјадења','Starters'],'spj','#7a4a22',[
+['buk','Bukë shtëpie',40,'G','v',['','Домашен леб','Homemade bread']],
+['spj','Speca në kajmak',160,'B','v',['','Пиперки во кајмак','Peppers in kaymak cream']],
+['gji','Gjizë fshati me speca',130,'B','v',['','Селска урда со пиперки','Village curd with peppers']],
+['fic','Djath i pjekur me fiç',300,'B','v',['','Печено сирење со смокви','Baked cheese with figs']],
+['dhe','Djath Dhensh',190,'B','v',['','Овчо сирење','Sheep cheese']],
+['dfu','Djath dhensh në furrë',200,'B','v',['','Овчо сирење во фурна','Oven-baked sheep cheese']],
+['kac','Kaçkavall në furrë',200,'B','v',['','Кашкавал во фурна','Oven-baked kashkaval']],
+['sup','Supë Dite',100,'','',['','Супа на денот','Soup of the day']],
+['dje','Speca Djegës',30,'','vv',['','Лути пиперки','Hot peppers']],
+['hud','Speca me Hudhër',30,'','vv',['','Пиперки со лук','Peppers with garlic']],
+['per','Perime në zgarë',200,'','vv',['','Зеленчук на скара','Grilled vegetables']],
+['kep','Këpurdha në zgarë',260,'K','vv',['','Печурки на скара','Grilled mushrooms']],
+['pom','Pomfrit',160,'','vv',['','Помфрит','French fries']]]],
+[['Sallata','Салати','Salads'],'mix','#5b2247',[
+['jes','Sallatë jeshile',120,'','vv',['marule, kastravec, qepë, ullinj, dressing italian','марула, краставица, кромид, маслинки, италијански дресинг','lettuce, cucumber, onion, olives, Italian dressing']],
+['sho','Sallatë shope',160,'B','v',['domate, kastravec, djath feta, ullinj','домати, краставица, фета, маслинки','tomato, cucumber, feta, olives']],
+['gre','Sallatë Greke (me djath)',250,'B','v',['domate, kastravec, djath, qepë, specë, ullinj','домати, краставица, сирење, кромид, пиперка, маслинки','tomato, cucumber, cheese, onion, pepper, olives']],
+['mix','Sallatë Mixe',190,'','vv',['marule, lakër e bardhë dhe e kuqe, domate, kastravec, karotë, rrepë e kuqe, qepë, ullinj','марула, бела и црвена зелка, домати, краставица, морков, цвекло, кромид, маслинки','lettuce, white and red cabbage, tomato, cucumber, carrot, beetroot, onion, olives']],
+['ruk','Sallatë Rukolla',230,'SB','v',['rukolë, parmesan, domate cherry, krem balsamik','рукола, пармезан, чери домати, балсамико крем','rocket, parmesan, cherry tomatoes, balsamic cream']],
+['moz','Sallatë Mozzarella',240,'BS','v',['mozzarella, domate, borzilok, ullinj, krem balsamik','моцарела, домати, босилек, маслинки, балсамико крем','mozzarella, tomato, basil, olives, balsamic cream']],
+['sdr','Sallatë Driada',280,'M','v',['rukolë, misër, ullinj, marule, domate, kastravec, sos','рукола, пченка, маслинки, марула, домати, краставица, сос','rocket, corn, olives, lettuce, tomato, cucumber, dressing']],
+['','Domate Jabuçar',160,'','vv',['','Домат јабучар','Jabučar tomato']]]],
+[['Ushqim Tradicional','Традиционална кујна','Traditional'],'tav','#8a3a1c',[
+['kcm','Kaçamak me kos',300,'BM','v',['bagërdar, kos shtëpie','качамак со домашно кисело млеко','cornmeal kachamak with homemade yoghurt']],
+['tav','Tavë Driada',850,'K','',['mish viçi, domate, speca, këpurdha, qepë, hudhër','телешко, домати, пиперки, печурки, кромид, лук','veal, tomato, peppers, mushrooms, onion, garlic']]]],
+[['Ushqim Kryesor','Главни јадења','Mains'],'gja','#3a2a22',[
+['mzg','Mish Viçi në zgarë',750,'','',['','Телешко на скара','Grilled veal']],
+['kot','Kotlet viçi (Bërxollë)',800,'','',['','Телешки котлет','Veal chops']],
+['mfu','Mish viçi në furrë',670,'','',['','Телешко во фурна','Oven-roasted veal']],
+['mus','Mushkëri në zgarë',360,'','',['','','']],
+['qsh','Qofte sharri',400,'','',['','Шарска ќофте','Sharri burger patty']],
+['spz','Stek Pule në zgarë',450,'','',['','Пилешки стек на скара','Grilled chicken steak']],
+['spk','Stek Pule me këpurdha',470,'BK','',['','Пилешки стек со печурки','Chicken steak with mushrooms']],
+['raz','Ramstek në zgarë',1000,'','',['','Рамстек на скара','Grilled rump steak']],
+['rag','Ramstek Gorgonzolla',1100,'B','',['','Рамстек со горгонзола','Rump steak with gorgonzola']],
+['rak','Ramstek me këpurdha',1050,'BK','',['','Рамстек со печурки','Rump steak with mushrooms']],
+['raq','Ramstek me qepë',1050,'','',['','Рамстек со кромид','Rump steak with onions']],
+['biz','Biftek në zgarë',1350,'','',['','Бифтек на скара','Grilled beefsteak']],
+['big','Biftek Gorgonzolla',1450,'B','',['','Бифтек со горгонзола','Beefsteak with gorgonzola']],
+['bik','Biftek me këpurdha',1400,'KB','',['','Бифтек со печурки','Beefsteak with mushrooms']],
+['biq','Biftek me qepë',1350,'','',['','Бифтек со кромид','Beefsteak with onions']],
+['zgp','Zgarë e përzier',900,'','',['mish viçi në zgarë, mish viçi në furrë, stek pule, qofte Sharri','телешко на скара, телешко во фурна, пилешки стек, шарска ќофте','grilled veal, roast veal, chicken steak, Sharri patty']],
+['zgs','Zgarë Speciale',1150,'','',['mish viçi në zgarë, mish viçi në furrë, kotlet viçi, biftek','телешко на скара, телешко во фурна, телешки котлет, бифтек','grilled veal, roast veal, veal chop, beefsteak']],
+['gja','Mish viçi në Gjalpë',1030,'B','',['','Телешко во путер','Veal in butter']],
+['qdr','Qofte Driada',670,'','',['','Ќофте Дриада','Driada patty']],
+['bit','Biftek viçi në tavë',4100,'','',['përgatitet në tavolinë, shërben për 3 ose më shumë persona','се подготвува на маса, за 3 или повеќе лица','prepared at your table, serves 3 or more']],
+['msk','Muskul Viçi me Koc',2200,'','',['','Телешки мускул со коска','Veal shank on the bone']]]],
+[['Peshk','Риба','Fish'],'trh','#2b5a66',[
+['tro','Peshk Troftë Lumi',700,'P','',['','Речна пастрмка','River trout']],
+['trh','Peshk Troftë Lumi (e hapur)',700,'P','',['','Речна пастрмка, отворена','River trout, opened flat']]]],
+[['Pica','Пици','Pizza'],'pdr','#9c2f17',[
+['mar','Pica Margarita',270,'GB','v',['salcë domatesh, kaçkavall','доматен сос, кашкавал','tomato sauce, kashkaval']],
+['fun','Pica Fungi',300,'KBG','v',['salcë domatesh, kaçkavall, këpurdha të freskëta','доматен сос, кашкавал, свежи печурки','tomato sauce, kashkaval, fresh mushrooms']],
+['sal','Pica Salami',300,'BG','',['salcë domatesh, kaçkavall, dy lloje sallam pule','доматен сос, кашкавал, два вида пилешка салама','tomato sauce, kashkaval, two kinds of chicken salami']],
+['alb','Pica Albaneze',320,'BG','',['salcë domatesh, kaçkavall, proshutë','доматен сос, кашкавал, пршута','tomato sauce, kashkaval, prosciutto']],
+['veg','Pica Vegetariane',320,'BG','v',['salcë domatesh, kaçkavall, perime të freskëta','доматен сос, кашкавал, свеж зеленчук','tomato sauce, kashkaval, fresh vegetables']],
+['rom','Pica Romana',320,'BG','',['salcë domatesh, kaçkavall, suxhuk shtëpie','доматен сос, кашкавал, домашен суџук','tomato sauce, kashkaval, homemade sujuk']],
+['reg','Pica Regina',340,'GBK','',['salcë domatesh, kaçkavall, proshutë, këpurdha','доматен сос, кашкавал, пршута, печурки','tomato sauce, kashkaval, prosciutto, mushrooms']],
+['cap','Pica Capricciosa',360,'KGB','',['salcë domatesh, kaçkavall, mish i thatë, suxhuk, këpurdha','доматен сос, кашкавал, суво месо, суџук, печурки','tomato sauce, kashkaval, dried meat, sujuk, mushrooms']],
+['pdr','Pica Driada',380,'VBGKM','',['salcë domatesh, kaçkavall, mish i thatë, suxhuk, sallam pule, këpurdha, vezë, misër, ullinj','доматен сос, кашкавал, суво месо, суџук, пилешка салама, печурки, јајце, пченка, маслинки','tomato sauce, kashkaval, dried meat, sujuk, chicken salami, mushrooms, egg, corn, olives']]]],
+[['Deserte','Десерти','Desserts'],'bak','#8f4f1e',[
+['she','Sheqerpare',0,'GBV','',['','Шеќерпаре','Sheqerpare, syrup-soaked biscuit']],
+['pan','Panakota',120,'B','',['','Панакота','Panna cotta']],
+['bak','Bakllavë me akullore',190,'BNG','',['','Баклава со сладолед','Baklava with ice cream']],
+['tir','Tiramisu',140,'BVG','',['','Тирамису','Tiramisu']]]]];
+const D={};C.forEach(c=>c[3].forEach(d=>D[d[1]]=d));
+let L='sq';try{L=localStorage.drL||'sq'}catch(e){}
+if(!U[L])L='sq';
+const t=k=>U[L][k],li=()=>LI.indexOf(L),nf=n=>n.toLocaleString('de-DE')+' DEN',pr=d=>d[2]?nf(d[2]):t('free'),tx=d=>d[5][li()],src=i=>`f/${i}.webp`;
+const save=()=>{try{localStorage.drL=L}catch(e){}};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const diet=d=>d[4]?`<span class="v">${d[4]==='vv'?(L==='mk'?'Веганско':'Vegan'):(L==='mk'?'Вегетаријанско':L==='en'?'Vegetarian':'Vegjetarian')}</span>`:'';
+function list(){const q=norm($('#q').value.trim());
+ $('#menu').innerHTML=C.map((c,k)=>{let r=c[3].filter(d=>(!q||norm([d[1],...d[5],...c[0],k===5?'пица':''].join(' ')).includes(q)));if(!r.length)return'';
+ const f=r.find(d=>d[0]===c[1]);if(f&&r.length%2)r=[f,...r.filter(d=>d!==f)];
+ return `<section id="c${k}"><h2>${c[0][li()]}</h2><div class="list">${r.map(d=>`<div class="row ${d===f&&r.length%2?'f':''}" data-d="${d[1]}">${d[0]?`<img src="${src(d[0])}" alt="" loading="lazy">`:'<div class="no"></div>'}<div class="in"><h3><button>${d[1]}</button></h3>${tx(d)?`<p>${tx(d)}</p>`:''}${diet(d)}<div class="b"><strong>${pr(d)}</strong></div></div></div>`).join('')}</div></section>`}).join('')||`<p style="text-align:center;padding:40px">${t('none')}</p>`;act=-1;onY()}
+function ui(){document.documentElement.lang=L;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('#q').placeholder=t('q');$('#q').ariaLabel=t('q');save();$('#ft').textContent=t('ft');$('#hi').textContent=t('hi');
+ $('#tiles').innerHTML=[3,0,1,2,4,5,6].map((k,j)=>`<button data-c="${k}" class="${j?'':'w'}"><img src="${src(C[k][1])}" alt=""><span>${C[k][0][li()]}</span></button>`).join('');
+ $('#cats').innerHTML=C.map((c,k)=>`<button data-c="${k}">${c[0][li()]}</button>`).join('');list()}
+let act=-1,yf=0;function onY(){let a=0;document.querySelectorAll('#menu section').forEach(s=>{if(s.getBoundingClientRect().top<160)a=+s.id.slice(1)});if(a!==act){act=a;const s=$('#cats');[...s.children].forEach((b,k)=>{b.setAttribute('aria-current',k===a);if(k===a)s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.offsetWidth/2})})}}
+addEventListener('scroll',()=>{cancelAnimationFrame(yf);yf=requestAnimationFrame(onY)},{passive:true});
+function open(d){const g=$('#dish');g.innerHTML=`<button class="x" data-x aria-label="${t('close')}">×</button>${d[0]?`<img class="big" src="${src(d[0])}" alt="${d[1]}">`:''}<div class="sheet"><h2>${d[1]}</h2>${tx(d)?`<p>${tx(d)}</p>`:''}<strong style="display:block;font-size:22px;font-weight:800;margin:8px 0 2px">${pr(d)}</strong>${diet(d)}${d[3]?`<div class="al" aria-label="${t('al')}">${[...d[3]].map(a=>`<span>${AL[a][li()]}</span>`).join('')}</div>`:''}</div>`;g.showModal()}
+document.addEventListener('click',e=>{const T=s=>e.target.closest(s);let b;
+ if(b=T('[data-x]'))b.closest('dialog').close();
+ else if(b=T('[data-l]')){L=b.dataset.l;ui()}
+ else if(b=T('[data-c]')){if(!$('#c'+b.dataset.c)){$('#q').value='';list()}$('#c'+b.dataset.c).scrollIntoView()}
+ else if(b=T('.row'))open(D[b.dataset.d]);
+ else if(e.target.tagName==='DIALOG')e.target.close()});
+$('#q').addEventListener('input',list);ui();
+}</script></body></html>
